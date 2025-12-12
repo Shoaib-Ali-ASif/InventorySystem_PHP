@@ -1,0 +1,267 @@
+/**
+ * Offline Mode Styles
+ * Visual indicators and UI for offline functionality
+ */
+
+/* Offline Status Indicator */
+#offline-status {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 14px;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#offline-status.online {
+  background: linear-gradient(135deg, #48bb78, #38a169);
+  color: white;
+}
+
+#offline-status.offline {
+  background: linear-gradient(135deg, #f56565, #e53e3e);
+  color: white;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Sync Status Indicator */
+#sync-status {
+  position: fixed;
+  top: 110px;
+  right: 20px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 12px;
+  z-index: 9998;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+#sync-status.syncing {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+
+#sync-status.pending {
+  background: linear-gradient(135deg, #f6ad55, #ed8936);
+  color: white;
+}
+
+#sync-status.synced {
+  background: linear-gradient(135deg, #48bb78, #38a169);
+  color: white;
+}
+
+/* Offline Notification */
+.offline-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  min-width: 300px;
+  max-width: 400px;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  z-index: 10000;
+  animation: slideIn 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.offline-notification.fade-out {
+  animation: slideOut 0.3s ease;
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+}
+
+.offline-notification.success {
+  background: linear-gradient(135deg, #48bb78, #38a169);
+  color: white;
+  border-left: 4px solid #2f855a;
+}
+
+.offline-notification.warning {
+  background: linear-gradient(135deg, #f6ad55, #ed8936);
+  color: white;
+  border-left: 4px solid #c05621;
+}
+
+.offline-notification.info {
+  background: linear-gradient(135deg, #4299e1, #3182ce);
+  color: white;
+  border-left: 4px solid #2c5282;
+}
+
+.offline-notification.danger {
+  background: linear-gradient(135deg, #f56565, #e53e3e);
+  color: white;
+  border-left: 4px solid #c53030;
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-content strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+}
+
+.notification-content div {
+  font-size: 0.85rem;
+  opacity: 0.95;
+}
+
+/* Offline Badge for Forms */
+.offline-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #f6ad55;
+  color: white;
+  border-radius: 15px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+/* Pending Operations Panel */
+.pending-operations-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 350px;
+  max-height: 400px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  z-index: 9997;
+  display: none;
+  overflow: hidden;
+}
+
+.pending-operations-panel.show {
+  display: block;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.pending-operations-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pending-operations-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.pending-operations-body {
+  padding: 1rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.pending-operation-item {
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: #f7fafc;
+  border-radius: 8px;
+  border-left: 3px solid #f6ad55;
+  font-size: 0.85rem;
+}
+
+.pending-operation-item.synced {
+  border-left-color: #48bb78;
+  opacity: 0.7;
+}
+
+.pending-operation-item.failed {
+  border-left-color: #f56565;
+}
+
+.operation-type {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 0.25rem;
+}
+
+.operation-time {
+  font-size: 0.75rem;
+  color: #718096;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #offline-status,
+  #sync-status {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: 10px;
+    display: inline-block;
+  }
+
+  .offline-notification {
+    right: 10px;
+    left: 10px;
+    min-width: auto;
+    max-width: none;
+  }
+
+  .pending-operations-panel {
+    right: 10px;
+    left: 10px;
+    width: auto;
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Inventory Management System",
+  "short_name": "Inventory System",
+  "description": "Offline-capable Inventory Management System with PWA support",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#667eea",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "libs/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "libs/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "productivity"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Add Sale",
+      "short_name": "Sale",
+      "description": "Quickly add a new sale",
+      "url": "/add_sale.php",
+      "icons": [{ "src": "libs/images/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "View Products",
+      "short_name": "Products",
+      "description": "View all products",
+      "url": "/product.php",
+      "icons": [{ "src": "libs/images/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

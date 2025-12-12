@@ -1,0 +1,289 @@
+@startuml Inventory System Use Case Diagram
+
+!theme plain
+skinparam actorStyle awesome
+
+' Actors
+actor Admin
+actor "Special User" as SpecialUser
+actor "Regular User" as RegularUser
+actor Customer
+actor System
+
+' Package: Authentication
+package "Authentication" {
+  usecase "Login" as UC_Login
+  usecase "Logout" as UC_Logout
+  usecase "Register" as UC_Register
+  usecase "Change Password" as UC_ChangePassword
+  usecase "View Profile" as UC_ViewProfile
+  usecase "Edit Account" as UC_EditAccount
+}
+
+' Package: Product Management
+package "Product Management" {
+  usecase "Add Product" as UC_AddProduct
+  usecase "Edit Product" as UC_EditProduct
+  usecase "Delete Product" as UC_DeleteProduct
+  usecase "View Products" as UC_ViewProducts
+  usecase "Search Products" as UC_SearchProducts
+}
+
+' Package: Category Management
+package "Category Management" {
+  usecase "Add Category" as UC_AddCategory
+  usecase "Edit Category" as UC_EditCategory
+  usecase "Delete Category" as UC_DeleteCategory
+  usecase "View Categories" as UC_ViewCategories
+}
+
+' Package: Vendor Management
+package "Vendor Management" {
+  usecase "Add Vendor" as UC_AddVendor
+  usecase "Edit Vendor" as UC_EditVendor
+  usecase "Delete Vendor" as UC_DeleteVendor
+  usecase "View Vendors" as UC_ViewVendors
+  usecase "Rate Vendor" as UC_RateVendor
+  usecase "Manage Vendor Products" as UC_ManageVendorProducts
+  usecase "Add Delivery History" as UC_AddDeliveryHistory
+  usecase "View Vendor Details" as UC_ViewVendorDetails
+}
+
+' Package: Sales Management
+package "Sales Management" {
+  usecase "Add Sale" as UC_AddSale
+  usecase "Edit Sale" as UC_EditSale
+  usecase "Delete Sale" as UC_DeleteSale
+  usecase "View Sales" as UC_ViewSales
+  usecase "View Sales Reports" as UC_ViewSalesReports
+  usecase "View Daily Sales" as UC_ViewDailySales
+  usecase "View Monthly Sales" as UC_ViewMonthlySales
+  usecase "View Profit Chart" as UC_ViewProfitChart
+}
+
+' Package: Order Management
+package "Order Management" {
+  usecase "View All Orders" as UC_ViewAllOrders
+  usecase "View Pending Orders" as UC_ViewPendingOrders
+  usecase "View Completed Orders" as UC_ViewCompletedOrders
+  usecase "Complete Order" as UC_CompleteOrder
+  usecase "Place Order" as UC_PlaceOrder
+}
+
+' Package: Invoice Management
+package "Invoice Management" {
+  usecase "Generate Invoice" as UC_GenerateInvoice
+  usecase "View Invoices" as UC_ViewInvoices
+  usecase "View Invoice Details" as UC_ViewInvoiceDetails
+  usecase "Delete Invoice" as UC_DeleteInvoice
+}
+
+' Package: User Management
+package "User Management" {
+  usecase "Add User" as UC_AddUser
+  usecase "Edit User" as UC_EditUser
+  usecase "Delete User" as UC_DeleteUser
+  usecase "View Users" as UC_ViewUsers
+  usecase "Manage Groups" as UC_ManageGroups
+  usecase "Add Group" as UC_AddGroup
+  usecase "Edit Group" as UC_EditGroup
+  usecase "Delete Group" as UC_DeleteGroup
+}
+
+' Package: Media Management
+package "Media Management" {
+  usecase "Upload Media" as UC_UploadMedia
+  usecase "View Media" as UC_ViewMedia
+  usecase "Delete Media" as UC_DeleteMedia
+}
+
+' Package: Shop Operations
+package "Shop Operations" {
+  usecase "Browse Products" as UC_BrowseProducts
+  usecase "Search Products in Shop" as UC_SearchShopProducts
+  usecase "Filter by Category" as UC_FilterCategory
+  usecase "Add to Cart" as UC_AddToCart
+  usecase "View Cart" as UC_ViewCart
+  usecase "Remove from Cart" as UC_RemoveFromCart
+  usecase "Checkout" as UC_Checkout
+}
+
+' Package: Task Management
+package "Task Management" {
+  usecase "Add To-Do" as UC_AddTodo
+  usecase "Edit To-Do" as UC_EditTodo
+  usecase "Delete To-Do" as UC_DeleteTodo
+  usecase "View To-Do List" as UC_ViewTodos
+  usecase "Toggle To-Do Status" as UC_ToggleTodo
+  usecase "Filter To-Dos" as UC_FilterTodos
+}
+
+' Package: System Administration
+package "System Administration" {
+  usecase "View Audit Log" as UC_ViewAuditLog
+  usecase "Backup Data" as UC_BackupData
+  usecase "Backup Database" as UC_BackupDatabase
+  usecase "Device Tracking" as UC_DeviceTracking
+  usecase "Manage Devices" as UC_ManageDevices
+  usecase "View Dashboard" as UC_ViewDashboard
+}
+
+' Package: AI Assistant
+package "AI Assistant" {
+  usecase "Use AI Assistant" as UC_UseAIAssistant
+  usecase "Query Inventory Data" as UC_QueryInventory
+  usecase "Get Stock Suggestions" as UC_StockSuggestions
+  usecase "Get Sales Insights" as UC_SalesInsights
+}
+
+' Admin Relationships
+Admin --> UC_Login
+Admin --> UC_Logout
+Admin --> UC_ChangePassword
+Admin --> UC_ViewProfile
+Admin --> UC_EditAccount
+Admin --> UC_AddProduct
+Admin --> UC_EditProduct
+Admin --> UC_DeleteProduct
+Admin --> UC_ViewProducts
+Admin --> UC_SearchProducts
+Admin --> UC_AddCategory
+Admin --> UC_EditCategory
+Admin --> UC_DeleteCategory
+Admin --> UC_ViewCategories
+Admin --> UC_AddVendor
+Admin --> UC_EditVendor
+Admin --> UC_DeleteVendor
+Admin --> UC_ViewVendors
+Admin --> UC_RateVendor
+Admin --> UC_ManageVendorProducts
+Admin --> UC_AddDeliveryHistory
+Admin --> UC_ViewVendorDetails
+Admin --> UC_AddSale
+Admin --> UC_EditSale
+Admin --> UC_DeleteSale
+Admin --> UC_ViewSales
+Admin --> UC_ViewSalesReports
+Admin --> UC_ViewDailySales
+Admin --> UC_ViewMonthlySales
+Admin --> UC_ViewProfitChart
+Admin --> UC_ViewAllOrders
+Admin --> UC_ViewPendingOrders
+Admin --> UC_ViewCompletedOrders
+Admin --> UC_CompleteOrder
+Admin --> UC_GenerateInvoice
+Admin --> UC_ViewInvoices
+Admin --> UC_ViewInvoiceDetails
+Admin --> UC_DeleteInvoice
+Admin --> UC_AddUser
+Admin --> UC_EditUser
+Admin --> UC_DeleteUser
+Admin --> UC_ViewUsers
+Admin --> UC_ManageGroups
+Admin --> UC_AddGroup
+Admin --> UC_EditGroup
+Admin --> UC_DeleteGroup
+Admin --> UC_UploadMedia
+Admin --> UC_ViewMedia
+Admin --> UC_DeleteMedia
+Admin --> UC_AddTodo
+Admin --> UC_EditTodo
+Admin --> UC_DeleteTodo
+Admin --> UC_ViewTodos
+Admin --> UC_ToggleTodo
+Admin --> UC_FilterTodos
+Admin --> UC_ViewAuditLog
+Admin --> UC_BackupData
+Admin --> UC_BackupDatabase
+Admin --> UC_DeviceTracking
+Admin --> UC_ManageDevices
+Admin --> UC_ViewDashboard
+Admin --> UC_UseAIAssistant
+Admin --> UC_QueryInventory
+Admin --> UC_StockSuggestions
+Admin --> UC_SalesInsights
+
+' Special User Relationships
+SpecialUser --> UC_Login
+SpecialUser --> UC_Logout
+SpecialUser --> UC_ChangePassword
+SpecialUser --> UC_ViewProfile
+SpecialUser --> UC_EditAccount
+SpecialUser --> UC_AddProduct
+SpecialUser --> UC_EditProduct
+SpecialUser --> UC_DeleteProduct
+SpecialUser --> UC_ViewProducts
+SpecialUser --> UC_SearchProducts
+SpecialUser --> UC_ViewCategories
+SpecialUser --> UC_AddVendor
+SpecialUser --> UC_EditVendor
+SpecialUser --> UC_ViewVendors
+SpecialUser --> UC_ViewSales
+SpecialUser --> UC_ViewSalesReports
+SpecialUser --> UC_ViewDailySales
+SpecialUser --> UC_ViewMonthlySales
+SpecialUser --> UC_ViewAllOrders
+SpecialUser --> UC_ViewPendingOrders
+SpecialUser --> UC_ViewCompletedOrders
+SpecialUser --> UC_CompleteOrder
+SpecialUser --> UC_ViewInvoices
+SpecialUser --> UC_ViewInvoiceDetails
+SpecialUser --> UC_UploadMedia
+SpecialUser --> UC_ViewMedia
+SpecialUser --> UC_AddTodo
+SpecialUser --> UC_EditTodo
+SpecialUser --> UC_DeleteTodo
+SpecialUser --> UC_ViewTodos
+SpecialUser --> UC_ToggleTodo
+SpecialUser --> UC_FilterTodos
+SpecialUser --> UC_ViewDashboard
+
+' Regular User Relationships
+RegularUser --> UC_Login
+RegularUser --> UC_Logout
+RegularUser --> UC_ChangePassword
+RegularUser --> UC_ViewProfile
+RegularUser --> UC_EditAccount
+RegularUser --> UC_ViewProducts
+RegularUser --> UC_SearchProducts
+RegularUser --> UC_ViewCategories
+RegularUser --> UC_ViewVendors
+RegularUser --> UC_ViewSales
+RegularUser --> UC_ViewSalesReports
+RegularUser --> UC_ViewDailySales
+RegularUser --> UC_ViewMonthlySales
+RegularUser --> UC_ViewInvoices
+RegularUser --> UC_ViewInvoiceDetails
+RegularUser --> UC_ViewMedia
+RegularUser --> UC_AddTodo
+RegularUser --> UC_EditTodo
+RegularUser --> UC_DeleteTodo
+RegularUser --> UC_ViewTodos
+RegularUser --> UC_ToggleTodo
+RegularUser --> UC_FilterTodos
+RegularUser --> UC_ViewDashboard
+
+' Customer Relationships
+Customer --> UC_BrowseProducts
+Customer --> UC_SearchShopProducts
+Customer --> UC_FilterCategory
+Customer --> UC_AddToCart
+Customer --> UC_ViewCart
+Customer --> UC_RemoveFromCart
+Customer --> UC_Checkout
+Customer --> UC_PlaceOrder
+
+' System Relationships (Automated)
+System --> UC_GenerateInvoice : <<extends>>\nOrder Completion
+System --> UC_CompleteOrder : <<includes>>
+
+' Inheritance relationships
+SpecialUser --|> RegularUser
+Admin --|> SpecialUser
+
+' Extension relationships
+UC_CompleteOrder ..> UC_GenerateInvoice : <<extend>>\n(Auto-generates invoice)
+UC_Checkout ..> UC_PlaceOrder : <<include>>
+
+@enduml
+
